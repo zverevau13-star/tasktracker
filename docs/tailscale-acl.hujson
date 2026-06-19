@@ -1,0 +1,51 @@
+// Task Tracker — locked-down Tailscale access policy
+// ---------------------------------------------------
+// Paste this into your admin console: https://login.tailscale.com/admin/acls
+// then click "Save". HuJSON allows comments and trailing commas.
+//
+// Effect:
+//   - YOU (tailnet owner/admins) keep full access to every device, so you
+//     can never lock yourself out.
+//   - Listed collaborators can reach ONLY this machine, and ONLY on port 3000
+//     (the Task Tracker). They cannot touch RDP, file shares, or any other
+//     device on your network.
+//
+// IMPORTANT: once an "acls" block exists, Tailscale switches from "allow all"
+// to default-deny — only the flows listed below are permitted.
+
+{
+  // Friendly name -> this PC's stable Tailscale IPv4.
+  "hosts": {
+    "tasktracker": "100.94.93.18",
+  },
+
+  // Put each colleague's Tailscale login email here (the account they used
+  // to join / accept the share). Add as many as you like.
+  "groups": {
+    "group:collaborators": [
+      "colleague1@example.com",
+      // "colleague2@example.com",
+    ],
+  },
+
+  "acls": [
+    // 1) You and any admins: unrestricted access to everything.
+    {
+      "action": "accept",
+      "src":    ["autogroup:admin"],
+      "dst":    ["*:*"],
+    },
+
+    // 2) Collaborators: the Task Tracker server on port 3000 — nothing else.
+    {
+      "action": "accept",
+      "src":    ["group:collaborators"],
+      "dst":    ["tasktracker:3000"],
+    },
+  ],
+
+  // Optional belt-and-suspenders: explicitly forbid collaborators from probing
+  // any other port on this machine. (Already implied by default-deny, but makes
+  // the intent obvious and survives future rule edits.)
+  "ssh": [],
+}

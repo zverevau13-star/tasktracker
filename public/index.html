@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===== Auth screen ===== -->
+  <div id="auth">
+    <div class="auth-card">
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="sub" id="authSub">Log in to your boards</p>
+      <div class="error" id="authError"></div>
+      <input id="authName" type="text" placeholder="Your name" class="hidden" />
+      <input id="authEmail" type="email" placeholder="Email" />
+      <input id="authPassword" type="password" placeholder="Password" />
+      <button id="authSubmit">Log in</button>
+      <div class="auth-toggle" id="authToggle">
+        New here? <a>Create an account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== App (hidden until logged in) ===== -->
+  <div id="app" class="hidden">
+    <header>
+      <h2 id="appTitle">Your Boards</h2>
+      <button id="backBtn" class="hidden">&larr; Boards</button>
+      <button id="inviteBtn" class="hidden">+ Invite colleague</button>
+      <span class="spacer"></span>
+      <span class="presence" id="presence"></span>
+      <span class="who" id="liveStatus"></span>
+      <span class="who" id="userBadge"></span>
+      <button id="logoutBtn">Log out</button>
+    </header>
+
+    <!-- Home: list of boards -->
+    <div id="home">
+      <div class="board-grid" id="boardGrid"></div>
+    </div>
+
+    <!-- A single board with its lists/cards -->
+    <div id="board" class="hidden"></div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <script src="app.js"></script>
+</body>
+</html>

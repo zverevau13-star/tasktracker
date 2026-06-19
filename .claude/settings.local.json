@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -rniE 'secret|token|password|api[_-]?key|[0-9a-f]{32,}' server/ scripts/ docs/ public/ --include='*.js' --include='*.cmd' --include='*.vbs' --include='*.hujson')",
+      "Bash(grep -viE 'req\\\\.|process\\\\.env|JWT_SECRET\\\\b|Bearer|password.{0,3}\\(required|hash|=|:\\)|input|field|placeholder|label')"
+    ]
+  }
+}
